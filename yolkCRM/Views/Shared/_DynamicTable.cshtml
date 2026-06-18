@@ -1,0 +1,97 @@
+﻿@model DynamicTableViewModel
+
+<div id="tableContainer">
+    <table class="table align-middle table-hover">
+        <thead class="table-light">
+            <tr>
+                @foreach (var col in Model.Columns)
+                {
+                    <th class="@(col.Sortable ? "sortable" : "")" 
+                        data-field="@col.Field"
+                        style="@(col.Sortable ? "cursor:pointer;" : "")">
+                        @col.Header
+                        @if (col.Sortable && Model.SortField == col.Field)
+                        {
+                            <span class="ms-1">@(Model.SortDirection == "asc" ? "▲" : "▼")</span>
+                        }
+                    </th>
+                }
+                <th class="text-end">操作</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var row in Model.Rows)
+            {
+                var rowId = row.GetValueOrDefault("Id", "");
+                <tr>
+                    @foreach (var col in Model.Columns)
+                    {
+                        <td>@row.GetValueOrDefault(col.Field, "")</td>
+                    }
+                    <td class="text-end">
+                        @if (UserRoles.CanEdit(Model.UserRole))
+                        {
+                            <button class="btn btn-sm btn-outline-secondary btn-edit" 
+                                    data-id="@rowId" title="編輯">✏️</button>
+                        }
+                        @if (UserRoles.CanDelete(Model.UserRole))
+                        {
+                            <button class="btn btn-sm btn-outline-danger btn-delete" 
+                                    data-id="@rowId" title="刪除">🗑</button>
+                        }
+                        @if (!UserRoles.CanEdit(Model.UserRole) && !UserRoles.CanDelete(Model.UserRole))
+                        {
+                            <button class="btn btn-sm btn-outline-info btn-view" 
+                                    data-id="@rowId" title="檢視">👁</button>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <!-- 分頁資訊 -->
+    <div class="d-flex justify-content-between align-items-center mt-3">
+        @{
+            var startItem = (Model.CurrentPage - 1) * Model.PageSize + 1;
+            var endItem = Math.Min(Model.CurrentPage * Model.PageSize, Model.TotalCount);
+        }
+        <small class="text-muted">顯示 @startItem–@endItem 筆，共 @Model.TotalCount 筆資料</small>
+        
+        <nav>
+            <ul class="pagination pagination-sm mb-0">
+                <li class="page-item @(Model.CurrentPage == 1 ? "disabled" : "")">
+                    <a class="page-link" href="javascript:void(0)" data-page="@(Model.CurrentPage - 1)">‹</a>
+                </li>
+                @for (int i = 1; i <= Model.TotalPages; i++)
+                {
+                    var pageNum = i;
+                    // 顯示前2頁、當前頁前後、後2頁
+                    if (i <= 2 || i > Model.TotalPages - 2 || Math.Abs(i - Model.CurrentPage) <= 1)
+                    {
+                        <li class="page-item @(Model.CurrentPage == i ? "active" : "")">
+                            <a class="page-link" href="javascript:void(0)" data-page="@pageNum">@i</a>
+                        </li>
+                    }
+                    else if (i == 3 && Model.CurrentPage > 4)
+                    {
+                        <li class="page-item disabled"><span class="page-link">...</span></li>
+                    }
+                    else if (i == Model.TotalPages - 2 && Model.CurrentPage < Model.TotalPages - 3)
+                    {
+                        <li class="page-item disabled"><span class="page-link">...</span></li>
+                    }
+                }
+                <li class="page-item @(Model.CurrentPage == Model.TotalPages ? "disabled" : "")">
+                    <a class="page-link" href="javascript:void(0)" data-page="@(Model.CurrentPage + 1)">›</a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+
+    <!-- 隱藏欄位保存當前狀態 -->
+    <input type="hidden" id="currentPage" value="@Model.CurrentPage" />
+    <input type="hidden" id="sortField" value="@Model.SortField" />
+    <input type="hidden" id="sortDirection" value="@Model.SortDirection" />
+    <input type="hidden" id="userRole" value="@Model.UserRole" />
+</div>

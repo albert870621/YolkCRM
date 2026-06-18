@@ -1,0 +1,315 @@
+﻿@model DynamicTableViewModel
+@{
+    ViewData["Title"] = "帳號管理";
+}
+
+<nav aria-label="breadcrumb" class="mb-3">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item">儀表板</li>
+        <li class="breadcrumb-item">系統設定</li>
+        <li class="breadcrumb-item active">帳號管理</li>
+    </ol>
+</nav>
+
+<h4 class="fw-bold mb-1">帳號管理</h4>
+<p class="text-muted mb-4">管理系統使用者帳號與權限設定。</p>
+
+<!-- 工具列 -->
+<div class="card mb-3 border-0 shadow-sm">
+    <div class="card-body">
+        <div class="row g-2 align-items-end">
+            <div class="col-md-4">
+                <div class="input-group input-group-sm">
+                    <span class="input-group-text bg-white"><i class="fas fa-search"></i></span>
+                    <input type="text" id="keyword" class="form-control" placeholder="搜尋帳號名稱或 Email..." />
+                </div>
+            </div>
+            <div class="col-auto">
+                <button class="btn btn-warning btn-sm px-4" id="btnSearch">查詢</button>
+            </div>
+            <div class="col-auto ms-auto">
+                <button class="btn btn-warning btn-sm" id="btnCreateAccount">
+                    <i class="fas fa-plus me-1"></i>新增帳號
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 動態表格容器 -->
+<div class="card border-0 shadow-sm">
+    <div class="card-body p-0" id="accountTableWrapper">
+        <div class="text-center py-5">
+            <div class="spinner-border text-warning" role="status">
+                <span class="visually-hidden">載入中...</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 共用 Popup -->
+@await Html.PartialAsync("_PopupPartial", new PopupFormViewModel())
+
+<link href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
+@section Scripts {
+    <script>
+        const AccountManager = {
+            currentPage: 1,
+            pageSize: 10,
+            modal: null,
+
+            init() {
+                this.modal = new bootstrap.Modal(document.getElementById('dynamicModal'));
+                this.bindEvents();
+                this.loadTable();
+            },
+
+            bindEvents() {
+                document.getElementById('btnSearch').addEventListener('click', () => {
+                    this.currentPage = 1;
+                    this.loadTable();
+                });
+
+                document.getElementById('btnCreateAccount').addEventListener('click', () => {
+                    this.openPopup(null, '新增帳號');
+                });
+
+                document.getElementById('accountTableWrapper').addEventListener('click', (e) => {
+                    const target = e.target.closest('button');
+                    if (!target) return;
+
+                    const email = target.dataset.email;
+                    if (target.classList.contains('btn-edit')) {
+                        this.openPopup(email, '編輯帳號');
+                    }
+                    if (target.classList.contains('btn-delete')) {
+                        this.deleteAccount(email);
+                    }
+                });
+
+                document.getElementById('accountTableWrapper').addEventListener('click', (e) => {
+                    const pageLink = e.target.closest('.page-link');
+                    if (!pageLink || pageLink.closest('.disabled')) return;
+                    const page = parseInt(pageLink.dataset.page);
+                    if (page && page > 0) {
+                        this.currentPage = page;
+                        this.loadTable();
+                    }
+                });
+            },
+
+            async loadTable() {
+                const keyword = document.getElementById('keyword').value;
+
+                try {
+                    const response = await fetch(`/api/AccountApi/GetAllAccount`, {
+                        headers: { 'Authorization': `Bearer ${this.getToken()}` }
+                    });
+
+                    if (response.status === 401 || response.status === 403) {
+                        alert('您沒有權限存取此頁面');
+                        window.location.href = '/Home/Index';
+                        return;
+                    }
+
+                    if (response.ok) {
+                        let data = await response.json();
+
+                        // 前端篩選
+                        if (keyword) {
+                            data = data.filter(a =>
+                                a.name.includes(keyword) || a.email.includes(keyword));
+                        }
+
+                        this.renderTable(data);
+                    }
+                } catch (error) {
+                    console.error('載入失敗:', error);
+                }
+            },
+
+            renderTable(data) {
+                const container = document.getElementById('accountTableWrapper');
+                const totalCount = data.length;
+                const totalPages = Math.ceil(totalCount / this.pageSize);
+                const pagedData = data.slice((this.currentPage - 1) * this.pageSize, this.currentPage * this.pageSize);
+
+                let html = `<table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>名稱</th>
+                            <th>Email</th>
+                            <th>角色</th>
+                            <th>狀態</th>
+                            <th class="text-end" style="width:120px;">操作</th>
+                        </tr>
+                    </thead>
+                    <tbody>`;
+
+                if (pagedData.length === 0) {
+                    html += `<tr><td colspan="5" class="text-center text-muted py-4">查無資料</td></tr>`;
+                } else {
+                    pagedData.forEach(row => {
+                        const statusBadge = row.isActive
+                            ? '<span class="badge bg-success">啟用</span>'
+                            : '<span class="badge bg-secondary">停用</span>';
+                        const roleBadge = this.getRoleBadge(row.role);
+
+                        html += `<tr>
+                            <td>${row.name}</td>
+                            <td>${row.email}</td>
+                            <td>${roleBadge}</td>
+                            <td>${statusBadge}</td>
+                            <td class="text-end">
+                                <button class="btn btn-sm btn-outline-secondary btn-edit me-1" data-email="${row.email}" title="編輯">✏️</button>
+                                <button class="btn btn-sm btn-outline-danger btn-delete" data-email="${row.email}" title="刪除">🗑</button>
+                            </td>
+                        </tr>`;
+                    });
+                }
+                html += '</tbody></table>';
+
+                // 分頁
+                if (totalCount > 0) {
+                    const start = (this.currentPage - 1) * this.pageSize + 1;
+                    const end = Math.min(this.currentPage * this.pageSize, totalCount);
+                    html += `<div class="d-flex justify-content-between align-items-center p-3 border-top">
+                        <small class="text-muted">顯示 ${start}–${end} 筆，共 ${totalCount} 筆資料</small>
+                        <nav><ul class="pagination pagination-sm mb-0">`;
+
+                    html += `<li class="page-item ${this.currentPage === 1 ? 'disabled' : ''}">
+                        <a class="page-link" href="javascript:void(0)" data-page="${this.currentPage - 1}">‹</a></li>`;
+
+                    for (let i = 1; i <= totalPages; i++) {
+                        html += `<li class="page-item ${this.currentPage === i ? 'active' : ''}">
+                            <a class="page-link" href="javascript:void(0)" data-page="${i}">${i}</a></li>`;
+                    }
+
+                    html += `<li class="page-item ${this.currentPage === totalPages ? 'disabled' : ''}">
+                        <a class="page-link" href="javascript:void(0)" data-page="${this.currentPage + 1}">›</a></li>`;
+                    html += '</ul></nav></div>';
+                }
+
+                container.innerHTML = html;
+            },
+
+            getRoleBadge(role) {
+                switch (role) {
+                    case 'Admin': return '<span class="badge bg-danger">Admin</span>';
+                    case 'User': return '<span class="badge bg-primary">User</span>';
+                    default: return '<span class="badge bg-info">Viewer</span>';
+                }
+            },
+
+            async openPopup(email, title) {
+                document.getElementById('modalTitle').textContent = title;
+
+                const fields = [
+                    { name: 'Name', label: '名稱', type: 'text', value: '' },
+                    { name: 'Email', label: 'Email', type: email ? 'readonly' : 'text', value: email || '' },
+                    { name: 'Role', label: '角色', type: 'select', value: 'Viewer', options: ['Admin', 'User', 'Viewer'] },
+                    { name: 'IsActive', label: '是否啟用', type: 'select', value: 'true', options: ['true', 'false'] }
+                ];
+
+                if (!email) {
+                    fields.splice(2, 0, { name: 'Pwd', label: '密碼', type: 'password', value: '' });
+                }
+
+                if (email) {
+                    try {
+                        const response = await fetch(`/api/AccountApi/GetAccount/${encodeURIComponent(email)}`, {
+                            headers: { 'Authorization': `Bearer ${this.getToken()}` }
+                        });
+                        if (response.ok) {
+                            const data = await response.json();
+                            if (data.length > 0) {
+                                const acc = data[0];
+                                fields.find(f => f.name === 'Name').value = acc.name;
+                                fields.find(f => f.name === 'Role').value = acc.role;
+                                fields.find(f => f.name === 'IsActive').value = acc.isActive.toString();
+                            }
+                        }
+                    } catch (error) {
+                        console.error('載入帳號失敗:', error);
+                    }
+                }
+
+                this.renderFormFields(fields);
+
+                const footer = document.getElementById('modalFooter');
+                footer.innerHTML = `
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+                    <button type="button" class="btn btn-warning" id="btnSave">儲存</button>`;
+                document.getElementById('btnSave').addEventListener('click', () => this.saveAccount(!!email));
+
+                this.modal.show();
+            },
+
+            renderFormFields(fields) {
+                const container = document.getElementById('formFieldsContainer');
+                let html = '';
+
+                fields.forEach(field => {
+                    html += `<div class="col-md-6 mb-3">
+                        <label class="form-label fw-semibold">${field.label}</label>`;
+
+                    if (field.type === 'text' || field.type === 'password' || field.type === 'readonly') {
+                        const inputType = field.type === 'password' ? 'password' : 'text';
+                        html += `<input type="${inputType}" class="form-control" name="${field.name}"
+                                 value="${field.value || ''}" ${field.type === 'readonly' ? 'readonly' : ''} />`;
+                    } else if (field.type === 'select') {
+                        html += `<select class="form-select" name="${field.name}">`;
+                        (field.options || []).forEach(opt => {
+                            const displayText = field.name === 'IsActive' ? (opt === 'true' ? '啟用' : '停用') : opt;
+                            html += `<option value="${opt}" ${opt === field.value ? 'selected' : ''}>${displayText}</option>`;
+                        });
+                        html += '</select>';
+                    }
+
+                    html += '</div>';
+                });
+
+                container.innerHTML = html;
+            },
+
+            async saveAccount(isUpdate) {
+                const form = document.getElementById('dynamicForm');
+                const formData = Object.fromEntries(new FormData(form));
+                formData.Isenable = formData.IsActive === 'true';
+
+                const apiUrl = isUpdate ? '/api/AccountApi/UpdateAccount' : '/api/AccountApi/AddAccount';
+
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Authorization': `Bearer ${this.getToken()}`
+                        },
+                        body: JSON.stringify(formData)
+                    });
+
+                    const result = await response.text();
+                    this.modal.hide();
+                    this.loadTable();
+                    alert(result || '儲存成功！');
+                } catch (error) {
+                    console.error('儲存失敗:', error);
+                }
+            },
+
+            async deleteAccount(email) {
+                if (!confirm(`確定要刪除帳號 ${email} 嗎？`)) return;
+                alert('刪除功能需在 API 中實作');
+            },
+
+            getToken() {
+                return sessionStorage.getItem('token') || '';
+            }
+        };
+
+        document.addEventListener('DOMContentLoaded', () => AccountManager.init());
+    </script>
+}

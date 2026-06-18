@@ -1,0 +1,24 @@
+[
+  {
+    "outputFileName": "wwwroot/bundleCSS.min.css",
+    "inputFiles": [
+      "wwwroot/css/site.css",
+      "wwwroot/lib/normalize/normalize.min.css",
+      "wwwroot/lib/datatables/css/dataTables.bootstrap5.css"
+    ]
+  },
+  {
+    "outputFileName": "wwwroot/bundleJS.min.js",
+    "inputFiles": [
+      "wwwroot/lib/font-awesome/js/all.js",
+      "wwwroot/lib/particlesjs/particles.min.js",
+      "wwwroot/lib/datatables/js/jquery.dataTables.min.js",
+      //"wwwroot/lib/datatables/js/dataTables.bootstrap5.min.js",
+      "wwwroot/js/site.js"
+    ],
+    "minify": {
+      "enabled": true,
+      "renameLocals": true
+    }
+  }
+]

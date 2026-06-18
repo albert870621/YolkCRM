@@ -1,0 +1,193 @@
+﻿<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - 管理員系統</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+    <link rel="stylesheet" href="~/css/crm.css" asp-append-version="true" />
+    <style>
+        :root {
+            --sidebar-width: 236px;
+            --primary-gold: #ffc400;
+            --bg-light: #fffdfa;
+        }
+
+        body {
+            margin: 0;
+            display: flex;
+            background-color: var(--bg-light);
+            font-family: 'Noto Sans TC', sans-serif;
+        }
+
+        .sidebar {
+            width: var(--sidebar-width);
+            height: 100vh;
+            background: #fff;
+            position: fixed;
+            left: 0;
+            top: 0;
+            transition: transform 0.3s ease;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            padding: 22px 14px;
+            border-right: 1px solid #eee;
+        }
+
+        .mobile-header {
+            display: none;
+            width: 100%;
+            background: #fff;
+            padding: 10px 20px;
+            position: fixed;
+            top: 0;
+            z-index: 999;
+            border-bottom: 1px solid #eee;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .main-wrapper {
+            margin-left: var(--sidebar-width);
+            width: calc(100% - var(--sidebar-width));
+            padding: 0;
+            transition: margin 0.3s ease;
+        }
+
+        .nav-link { text-decoration: none; color: #333; display: block; padding: 12px 14px; border-radius: 9px; font-weight: 600; }
+        .nav-link:hover, .nav-link.active { background: #fff4c4; color: #1f2937; }
+        .nav-section { font-size: 11px; color: #999; margin-top: 20px; margin-bottom: 8px; text-transform: uppercase; }
+
+        @@media (max-width: 992px) {
+            .sidebar { transform: translateX(-100%); }
+            .sidebar.active { transform: translateX(0); }
+            .mobile-header { display: flex; }
+            .main-wrapper { margin-left: 0; width: 100%; margin-top: 60px; padding: 15px; }
+            .overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 998; }
+            .overlay.active { display: block; }
+        }
+    </style>
+</head>
+<body>
+    <div class="overlay" id="sidebarOverlay"></div>
+
+    <header class="mobile-header">
+        <div style="font-weight: bold;">客戶管理系統</div>
+        <button id="menuToggle" style="background:none; border:none; font-size:24px;">
+            <i class="fas fa-bars"></i>
+        </button>
+    </header>
+
+    <aside class="sidebar" id="sidebar">
+        <div class="brand-area" style="display:flex; align-items:center; gap:10px; margin:0 6px 38px;">
+            <div style="background:var(--primary-gold); padding:8px; border-radius:8px;">
+                <i class="fas fa-th-large"></i>
+            </div>
+            <div>
+                <div style="font-weight:800; font-size:18px;">客戶管理系統</div>
+                <small class="text-muted" id="brandRoleDisplay">企業版</small>
+            </div>
+        </div>
+
+        <nav style="flex-grow:1;">
+            <ul style="list-style:none; padding:0; margin:0;">
+                <li>
+                    <a asp-action="Index" class="nav-link active">
+                        <i class="fas fa-users me-2"></i>客戶管理
+                    </a>
+                </li>
+                <li id="accountManagementLink" style="display:none;">
+                    <a asp-action="AccountManagement" class="nav-link">
+                        <i class="fas fa-shield-alt me-2"></i>權限管理
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="user-footer" style="border-top:1px solid #eee; padding-top:15px;">
+            <div class="d-flex align-items-center gap-2">
+                <div style="width:36px; height:36px; background:#eee; border-radius:50%; display:flex; align-items:center; justify-content:center;">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div>
+                    <small class="d-block fw-bold" id="userName">使用者</small>
+                    <small class="text-muted" id="userRoleDisplay">Viewer</small>
+                </div>
+            </div>
+            <a href="#" onclick="Logout(); return false;" class="sidebar-logout" aria-label="登出" title="登出">
+                <i class="fas fa-sign-out-alt"></i>
+            </a>
+        </div>
+    </aside>
+
+    <main class="main-wrapper">
+        <div class="container-fluid px-0">
+            @RenderBody()
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const loginUrl = '@Url.Action("Login", "Home")';
+        const menuToggle = document.getElementById('menuToggle');
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('sidebarOverlay');
+
+        function toggleSidebar() {
+            sidebar.classList.toggle('active');
+            overlay.classList.toggle('active');
+        }
+
+        function Logout() {
+            sessionStorage.removeItem("token");
+            window.location.href = loginUrl;
+        }
+
+        // 解析 JWT 取得使用者角色
+        function parseJwt(token) {
+            try {
+                const base64Url = token.split('.')[1];
+                const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+                return JSON.parse(window.atob(base64));
+            } catch (e) {
+                return null;
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            const token = sessionStorage.getItem('token');
+            if (!token) {
+                window.location.href = loginUrl;
+                return;
+            }
+
+            const payload = parseJwt(token);
+            if (payload) {
+                const role = payload['http://schemas.microsoft.com/ws/2008/06/identity/claims/role'] || payload.role || 'Viewer';
+                const name = payload['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name'] || payload.name || '使用者';
+
+                document.getElementById('userName').textContent = name;
+                const roleLabels = {
+                    Admin: { footer: '超級管理員', brand: '企業版' },
+                    User: { footer: '一般職員', brand: '一般用戶權限' },
+                    Viewer: { footer: '檢視者', brand: '檢視者權限' }
+                };
+                const roleLabel = roleLabels[role] || roleLabels.Viewer;
+                document.getElementById('userRoleDisplay').textContent = roleLabel.footer;
+                document.getElementById('brandRoleDisplay').textContent = roleLabel.brand;
+
+                if (role === 'Admin') {
+                    document.getElementById('accountManagementLink').style.display = 'block';
+                }
+            }
+        });
+
+        menuToggle?.addEventListener('click', toggleSidebar);
+        overlay?.addEventListener('click', toggleSidebar);
+    </script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

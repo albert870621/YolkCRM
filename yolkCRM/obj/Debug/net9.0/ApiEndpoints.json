@@ -1,0 +1,328 @@
+[
+  {
+    "ContainingType": "yolkCRM.Controllers.Api.AccountApiController",
+    "Method": "AddAccount",
+    "RelativePath": "api/AccountApi/AddAccount",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "AccountList",
+        "Type": "yolkCRM.Models.DTO.AddAccountDTO",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.String",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "yolkCRM.Controllers.Api.AccountApiController",
+    "Method": "GetAccount",
+    "RelativePath": "api/AccountApi/GetAccount/{email}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "email",
+        "Type": "System.String",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.List\u00601[[yolkCRM.Models.DTO.AccountDTO, yolkCRM, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "yolkCRM.Controllers.Api.AccountApiController",
+    "Method": "GetAllAccount",
+    "RelativePath": "api/AccountApi/GetAllAccount",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.List\u00601[[yolkCRM.Models.DTO.AccountDTO, yolkCRM, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "yolkCRM.Controllers.Api.AccountApiController",
+    "Method": "Refresh",
+    "RelativePath": "api/AccountApi/Refresh",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "model",
+        "Type": "yolkCRM.Models.DTO.JwtTokenDTO",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "yolkCRM.Controllers.Api.AccountApiController",
+    "Method": "SignIn",
+    "RelativePath": "api/AccountApi/SignIn",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "login",
+        "Type": "yolkCRM.Models.DTO.LoginDTO",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "yolkCRM.Controllers.Api.AccountApiController",
+    "Method": "UpdateAccount",
+    "RelativePath": "api/AccountApi/UpdateAccount",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "AccountList",
+        "Type": "yolkCRM.Models.DTO.AddAccountDTO",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.String",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "yolkCRM.Controllers.Api.CommonApiController",
+    "Method": "GetBusinessTypes",
+    "RelativePath": "api/CommonApi/BusinessTypes",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "yolkCRM.Controllers.Api.CommonApiController",
+    "Method": "GetCounties",
+    "RelativePath": "api/CommonApi/Counties",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "yolkCRM.Controllers.Api.CommonApiController",
+    "Method": "GetPaymentTypes",
+    "RelativePath": "api/CommonApi/PaymentTypes",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "yolkCRM.Controllers.Api.CommonApiController",
+    "Method": "GetTownships",
+    "RelativePath": "api/CommonApi/Townships",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "countyId",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "yolkCRM.Controllers.Api.CustomerApiController",
+    "Method": "Delete",
+    "RelativePath": "api/CustomerApi/DeleteCustomer/{id}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Guid",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "yolkCRM.Controllers.Api.CustomerApiController",
+    "Method": "DeleteMany",
+    "RelativePath": "api/CustomerApi/DeleteCustomers",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "yolkCRM.Controllers.Api.DeleteCustomersRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "yolkCRM.Controllers.Api.CustomerApiController",
+    "Method": "GetList",
+    "RelativePath": "api/CustomerApi/GetAllCustomers",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "page",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "pageSize",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "sortField",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "sortDirection",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "keyword",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "startDate",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "endDate",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "yolkCRM.Controllers.Api.CustomerListResponse",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "yolkCRM.Controllers.Api.CustomerApiController",
+    "Method": "GetDetail",
+    "RelativePath": "api/CustomerApi/GetCustomer/{id}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Guid",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "yolkCRM.Controllers.Api.PopupFormResponse",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "yolkCRM.Controllers.Api.CustomerApiController",
+    "Method": "GetNewForm",
+    "RelativePath": "api/CustomerApi/NewForm",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "yolkCRM.Controllers.Api.PopupFormResponse",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "yolkCRM.Controllers.Api.CustomerApiController",
+    "Method": "Save",
+    "RelativePath": "api/CustomerApi/SaveCustomer",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "yolkCRM.Models.DTO.CustomerDetail",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  }
+]

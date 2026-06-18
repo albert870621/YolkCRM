@@ -1,0 +1,48 @@
+﻿@{
+    Layout = null;
+}
+<head>
+    <link href="~/css/Popup.css" rel="stylesheet" />
+</head>
+<body>
+    <div class="wrapper">
+        <div class="button" onclick="document.body.classList.add('active')">
+            <span class="button-text">Press</span>
+            <div class="button-backgrounds">
+                <div class="button-circle button-circle1"></div>
+                <div class="button-circle button-circle2"></div>
+                <div class="button-circle button-circle3"></div>
+                <div class="button-circle button-circle4"></div>
+            </div>
+        </div>
+    </div>
+    <div class="wrapper">
+        <div class="popup1">
+            <div class="popup-inside">
+                <div class="backgrounds">
+                    <div class="backgroundss"></div>
+                    <div class="backgroundss background2"></div>
+                    <div class="backgroundss background3"></div>
+                    <div class="backgroundss background4"></div>
+                    <div class="backgroundss background5"></div>
+                    <div class="backgroundss background6"></div>
+                </div>
+            </div>
+            <div class="content">
+                <p class="try-again" style="position:absolute;top:0;right:0; " onclick="document.body.classList.remove('active')">X</p>
+                <div class="content-wrapper">
+                    
+                    <h1>well done</h1>
+                    <p>Do you like it?</p>
+                    <p class="try-again" onclick="document.body.classList.remove('active')">Yes! I will try again</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+<script>
+    function close(){
+        document.body.classList.remove('active');
+    }
+</script>
+@*@await Html.PartialAsync("_PopupPartial");*@

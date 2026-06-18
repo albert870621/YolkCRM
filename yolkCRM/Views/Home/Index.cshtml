@@ -1,0 +1,546 @@
+﻿@model DynamicTableViewModel
+@{
+    ViewData["Title"] = "客戶資料庫";
+}
+
+<nav aria-label="breadcrumb" class="crm-breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item">儀表板</li>
+        <li class="breadcrumb-item active">客戶管理</li>
+    </ol>
+</nav>
+
+<div class="crm-page">
+<div class="crm-page-heading">
+    <div>
+        <h1>客戶資料庫</h1>
+        <p id="customerPageDescription">管理店家資料，查看資訊並配置訪問層級。</p>
+    </div>
+
+    <div class="crm-heading-actions" id="toolbarActions">
+        <button class="btn crm-btn-secondary" id="btnImport" style="display:none;">
+            <i class="fas fa-file-arrow-up"></i>匯入資料
+        </button>
+        <button class="btn crm-btn-danger" id="btnDeleteSelected" style="display:none;" disabled>
+            <i class="fas fa-trash"></i>刪除勾選項目
+        </button>
+        <button class="btn crm-btn-primary" id="btnCreate" style="display:none;">
+            <i class="fas fa-plus"></i>新增資料
+        </button>
+    </div>
+</div>
+
+<div class="crm-filter-card">
+    <div class="crm-date-field">
+        <i class="far fa-calendar"></i>
+        <input type="text" id="startDate" placeholder="開始日期 (YYYY-MM-DD)" aria-label="開始日期" />
+    </div>
+    <span class="crm-date-divider">–</span>
+    <div class="crm-date-field">
+        <i class="far fa-calendar"></i>
+        <input type="text" id="endDate" placeholder="結束日期 (YYYY-MM-DD)" aria-label="結束日期" />
+    </div>
+    <div class="crm-search-field">
+        <i class="fas fa-search"></i>
+        <input type="text" id="keyword" placeholder="搜尋店家名稱或編號..." aria-label="搜尋關鍵字" />
+    </div>
+    <button class="btn crm-btn-primary crm-search-button" id="btnSearch">搜尋</button>
+</div>
+
+<div class="crm-table-card" id="tableWrapper">
+    <div class="text-center py-5">
+        <div class="spinner-border text-warning" role="status">
+            <span class="visually-hidden">載入中...</span>
+        </div>
+    </div>
+</div>
+</div>
+
+<!-- 共用 Popup -->
+@await Html.PartialAsync("_PopupPartial", new PopupFormViewModel())
+
+<!-- Flatpickr CSS & JS -->
+<link href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+<script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/zh-tw.js"></script>
+
+@section Scripts {
+<script>
+    const customerLoginUrl = '@Url.Action("Login", "Home")';
+
+    const CustomerManager = {
+        currentPage: 1,
+        pageSize: 10,
+        sortField: 'TransactionDate',
+        sortDirection: 'desc',
+        userRole: 'Viewer',
+        modal: null,
+
+        init() {
+            this.modal = new bootstrap.Modal(document.getElementById('dynamicModal'));
+            this.bindEvents();
+            this.loadTable();
+
+            // 初始化日期選擇器
+            flatpickr("#startDate, #endDate", {
+                dateFormat: "Y-m-d",
+                locale: "zh_tw"
+            });
+        },
+
+        bindEvents() {
+            // 查詢
+            document.getElementById('btnSearch').addEventListener('click', () => {
+                this.currentPage = 1;
+                this.loadTable();
+            });
+
+            // 新增
+            document.getElementById('btnCreate')?.addEventListener('click', () => {
+                this.openPopup(null, '新增客戶資料', 'customer');
+            });
+
+            // 匯入
+            document.getElementById('btnImport')?.addEventListener('click', () => {
+                alert('匯入功能開發中...');
+            });
+
+            document.getElementById('btnDeleteSelected')?.addEventListener('click', () => {
+                this.deleteSelectedRecords();
+            });
+
+            // 表格事件委派 (編輯/刪除/檢視/勾選)
+            document.getElementById('tableWrapper').addEventListener('click', (e) => {
+                const target = e.target.closest('button');
+                if (!target) return;
+
+                const id = target.dataset.id;
+                if (target.classList.contains('btn-edit')) {
+                    this.openPopup(id, '編輯客戶資料', 'customer');
+                }
+                if (target.classList.contains('btn-view')) {
+                    this.openPopup(id, '檢視客戶資料', 'customer');
+                }
+                if (target.classList.contains('btn-delete')) {
+                    this.deleteRecord(id);
+                }
+            });
+
+            document.getElementById('tableWrapper').addEventListener('change', (e) => {
+                if (e.target.id === 'selectAllCustomers') {
+                    document.querySelectorAll('.customer-select').forEach(checkbox => {
+                        checkbox.checked = e.target.checked;
+                    });
+                }
+
+                if (e.target.id === 'selectAllCustomers' || e.target.classList.contains('customer-select')) {
+                    this.updateSelectionState();
+                }
+            });
+
+            // 排序
+            document.getElementById('tableWrapper').addEventListener('click', (e) => {
+                const th = e.target.closest('th.sortable');
+                if (!th) return;
+
+                const field = th.dataset.field;
+                if (this.sortField === field) {
+                    this.sortDirection = this.sortDirection === 'asc' ? 'desc' : 'asc';
+                } else {
+                    this.sortField = field;
+                    this.sortDirection = 'asc';
+                }
+                this.loadTable();
+            });
+
+            // 分頁
+            document.getElementById('tableWrapper').addEventListener('click', (e) => {
+                const pageLink = e.target.closest('.page-link');
+                if (!pageLink || pageLink.closest('.disabled')) return;
+
+                const page = parseInt(pageLink.dataset.page);
+                if (page && page > 0) {
+                    this.currentPage = page;
+                    this.loadTable();
+                }
+            });
+
+            // 儲存
+            document.getElementById('btnSave').addEventListener('click', () => this.saveForm());
+        },
+
+        async loadTable() {
+            const params = new URLSearchParams({
+                page: this.currentPage,
+                pageSize: this.pageSize,
+                sortField: this.sortField || '',
+                sortDirection: this.sortDirection,
+                keyword: document.getElementById('keyword').value,
+                startDate: document.getElementById('startDate').value,
+                endDate: document.getElementById('endDate').value
+            });
+
+            try {
+                const response = await fetch(`/api/CustomerApi/GetAllCustomers?${params}`, {
+                    headers: { 'Authorization': `Bearer ${this.getToken()}` }
+                });
+
+                if (response.status === 401) {
+                    sessionStorage.removeItem('token');
+                    window.location.href = customerLoginUrl;
+                    return;
+                }
+
+                const data = await response.json();
+                if (!response.ok) {
+                    throw new Error(data.message || '載入失敗');
+                }
+
+                this.userRole = data.userRole;
+                this.updateRoleDescription();
+                this.renderTable(data);
+                this.updateToolbarByRole();
+            } catch (error) {
+                console.error('載入失敗:', error);
+                document.getElementById('tableWrapper').innerHTML = `
+                    <div class="text-center text-danger py-4">載入失敗，請重新整理頁面</div>`;
+            }
+        },
+
+        renderTable(data) {
+            const container = document.getElementById('tableWrapper');
+            const canEdit = ['Admin', 'User'].includes(data.userRole);
+            const canDelete = data.userRole === 'Admin';
+
+            let html = `<div class="table-responsive"><table class="table crm-data-table align-middle mb-0">
+                <thead class="table-light">
+                    <tr>`;
+
+            if (canDelete) {
+                html += `<th class="text-center" style="width:48px;">
+                    <input class="form-check-input" type="checkbox" id="selectAllCustomers" aria-label="全選本頁客戶">
+                </th>`;
+            }
+
+            data.columns.forEach(col => {
+                const isSorted = data.sortField === col.field;
+                const arrow = isSorted ? (data.sortDirection === 'asc' ? ' ▲' : ' ▼') : '';
+                const sortClass = col.sortable ? 'sortable' : '';
+                const cursor = col.sortable ? 'cursor:pointer;' : '';
+                html += `<th class="${sortClass}" data-field="${this.escapeAttribute(col.field)}" style="${cursor}">${this.escapeHtml(col.header)}${arrow}</th>`;
+            });
+            html += `<th class="text-end" style="width:120px;">操作</th></tr></thead><tbody>`;
+
+            if (data.rows.length === 0) {
+                html += `<tr><td colspan="${data.columns.length + (canDelete ? 2 : 1)}" class="text-center text-muted py-4">查無資料</td></tr>`;
+            } else {
+                data.rows.forEach(row => {
+                    html += '<tr>';
+                    if (canDelete) {
+                        html += `<td class="text-center">
+                            <input class="form-check-input customer-select" type="checkbox"
+                                   value="${this.escapeAttribute(row['Id'])}" aria-label="選取 ${this.escapeAttribute(row['Name'])}">
+                        </td>`;
+                    }
+                    data.columns.forEach(col => {
+                        html += `<td>${this.escapeHtml(row[col.field] || '')}</td>`;
+                    });
+                    html += `<td class="text-end">`;
+                    if (canEdit) {
+                        html += `<button class="btn btn-sm btn-outline-secondary btn-edit me-1" data-id="${this.escapeAttribute(row['Id'])}" title="編輯"><i class="fas fa-pen"></i></button>`;
+                    }
+                    if (canDelete) {
+                        html += `<button class="btn btn-sm btn-outline-danger btn-delete" data-id="${this.escapeAttribute(row['Id'])}" title="刪除"><i class="fas fa-trash"></i></button>`;
+                    }
+                    if (!canEdit && !canDelete) {
+                        html += `<button class="btn btn-sm btn-outline-info btn-view" data-id="${this.escapeAttribute(row['Id'])}" title="檢視"><i class="fas fa-eye"></i></button>`;
+                    }
+                    html += `</td></tr>`;
+                });
+            }
+            html += '</tbody></table></div>';
+
+            // 分頁
+            if (data.totalCount > 0) {
+                const start = (data.currentPage - 1) * data.pageSize + 1;
+                const end = Math.min(data.currentPage * data.pageSize, data.totalCount);
+                html += `<div class="d-flex justify-content-between align-items-center p-3 border-top">
+                    <small class="text-muted">顯示 ${start}–${end} 筆，共 ${data.totalCount} 筆資料</small>
+                    <nav><ul class="pagination pagination-sm mb-0">`;
+
+                html += `<li class="page-item ${data.currentPage === 1 ? 'disabled' : ''}">
+                    <a class="page-link" href="javascript:void(0)" data-page="${data.currentPage - 1}">‹</a></li>`;
+
+                for (let i = 1; i <= data.totalPages; i++) {
+                    if (i <= 2 || i > data.totalPages - 2 || Math.abs(i - data.currentPage) <= 1) {
+                        html += `<li class="page-item ${data.currentPage === i ? 'active' : ''}">
+                            <a class="page-link" href="javascript:void(0)" data-page="${i}">${i}</a></li>`;
+                    } else if (i === 3 && data.currentPage > 4) {
+                        html += `<li class="page-item disabled"><span class="page-link">...</span></li>`;
+                    } else if (i === data.totalPages - 2 && data.currentPage < data.totalPages - 3) {
+                        html += `<li class="page-item disabled"><span class="page-link">...</span></li>`;
+                    }
+                }
+
+                html += `<li class="page-item ${data.currentPage === data.totalPages ? 'disabled' : ''}">
+                    <a class="page-link" href="javascript:void(0)" data-page="${data.currentPage + 1}">›</a></li>`;
+                html += '</ul></nav></div>';
+            }
+
+            container.innerHTML = html;
+            this.updateSelectionState();
+        },
+
+        async openPopup(id, title, type) {
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('formId').value = id || '';
+
+            const apiUrl = id
+                ? `/api/CustomerApi/GetCustomer/${id}`
+                : `/api/CustomerApi/NewForm`;
+
+            try {
+                const response = await fetch(apiUrl, {
+                    headers: { 'Authorization': `Bearer ${this.getToken()}` }
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    this.renderFormFields(data.fields, data.isReadOnly);
+
+                    // 調整 Footer 按鈕
+                    const footer = document.getElementById('modalFooter');
+                    if (data.isReadOnly) {
+                        footer.innerHTML = `<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">關閉</button>`;
+                    } else {
+                        footer.innerHTML = `
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+                            <button type="button" class="btn btn-warning" id="btnSave">儲存</button>`;
+                        document.getElementById('btnSave').addEventListener('click', () => this.saveForm());
+                    }
+                }
+            } catch (error) {
+                console.error('載入表單失敗:', error);
+            }
+
+            this.modal.show();
+        },
+
+        renderFormFields(fields, isReadOnly) {
+            const container = document.getElementById('formFieldsContainer');
+            let html = '';
+
+            fields.forEach((field, index) => {
+                const colSize = field.type === 'textarea' ? '12' : '6';
+                html += `<div class="col-md-${colSize} mb-3">
+                    <label class="form-label fw-semibold">${field.label}</label>`;
+
+                const required = field.required ? 'required' : '';
+                const maxLength = field.maxLength ? `maxlength="${field.maxLength}"` : '';
+                const value = this.escapeAttribute(field.value || '');
+
+                if (field.type === 'text' || field.type === 'readonly' || field.type === 'number') {
+                    html += `<input type="text" class="form-control" name="${field.name}" 
+                             value="${value}" ${field.type === 'readonly' ? 'readonly' : ''} ${required} ${maxLength} />`;
+                } else if (field.type === 'date') {
+                    html += `<input type="text" class="form-control date-picker" name="${field.name}" 
+                             value="${value}" ${isReadOnly ? 'readonly' : ''} ${required} />`;
+                } else if (field.type === 'select') {
+                    html += `<select class="form-select" name="${field.name}" ${isReadOnly ? 'disabled' : ''} ${required}>`;
+                    html += '<option value="">請選擇</option>';
+                    (field.options || []).forEach(opt => {
+                        html += `<option value="${this.escapeAttribute(opt.value)}" ${opt.value === field.value ? 'selected' : ''}>${this.escapeHtml(opt.text)}</option>`;
+                    });
+                    html += '</select>';
+                } else if (field.type === 'checkbox') {
+                    html += `<div class="d-flex gap-3 mt-1">`;
+                    const selectedValues = (field.value || '').split(',');
+                    (field.options || []).forEach(opt => {
+                        const checked = selectedValues.includes(opt) ? 'checked' : '';
+                        html += `<div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="${field.name}" 
+                                   value="${opt}" ${checked} ${isReadOnly ? 'disabled' : ''}>
+                            <label class="form-check-label">${opt}</label>
+                        </div>`;
+                    });
+                    html += '</div>';
+                } else if (field.type === 'textarea') {
+                    html += `<textarea class="form-control" name="${field.name}" rows="3" 
+                             ${isReadOnly ? 'readonly' : ''} ${maxLength} placeholder="請輸入其他相關備註資訊...">${this.escapeHtml(field.value || '')}</textarea>
+                             <small class="text-muted float-end">最多 500 字</small>`;
+                }
+
+                html += '</div>';
+            });
+
+            container.innerHTML = html;
+
+            // 重新初始化日期選擇器
+            setTimeout(() => {
+                flatpickr(".date-picker", {
+                    dateFormat: "Y-m-d",
+                    locale: "zh_tw",
+                    allowInput: true
+                });
+            }, 100);
+        },
+
+        async saveForm() {
+            const form = document.getElementById('dynamicForm');
+            const formData = new FormData(form);
+            const data = {
+                PkCustomerId: document.getElementById('formId').value || null
+            };
+
+            // 處理 checkbox 多選
+            for (const [key, value] of formData.entries()) {
+                if (data[key]) {
+                    data[key] = Array.isArray(data[key]) ? [...data[key], value] : [data[key], value];
+                } else {
+                    data[key] = value;
+                }
+            }
+
+            // 將陣列轉為逗號分隔字串
+            Object.keys(data).forEach(key => {
+                if (Array.isArray(data[key])) {
+                    data[key] = data[key].join(',');
+                }
+            });
+
+            ['BusinessType', 'PaymentType', 'Price'].forEach(key => {
+                if (data[key] !== undefined && data[key] !== '') {
+                    data[key] = Number(data[key]);
+                }
+            });
+
+            if (!form.reportValidity()) return;
+
+            try {
+                const response = await fetch('/api/CustomerApi/SaveCustomer', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${this.getToken()}`
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                const result = await response.json();
+                if (response.ok && result.success) {
+                    this.modal.hide();
+                    this.loadTable();
+                    alert(result.message || '儲存成功！');
+                } else {
+                    alert(result.message || '儲存失敗');
+                }
+            } catch (error) {
+                console.error('儲存失敗:', error);
+                alert('儲存失敗，請稍後再試');
+            }
+        },
+
+        async deleteRecord(id) {
+            if (!confirm('確定要刪除此筆資料嗎？')) return;
+
+            try {
+                const response = await fetch(`/api/CustomerApi/DeleteCustomer/${id}`, {
+                    method: 'DELETE',
+                    headers: { 'Authorization': `Bearer ${this.getToken()}` }
+                });
+
+                const result = await response.json();
+                if (response.ok && result.success) {
+                    this.loadTable();
+                    alert(result.message || '刪除成功！');
+                } else {
+                    alert(result.message || '刪除失敗');
+                }
+            } catch (error) {
+                console.error('刪除失敗:', error);
+            }
+        },
+
+        async deleteSelectedRecords() {
+            const ids = Array.from(document.querySelectorAll('.customer-select:checked'))
+                .map(checkbox => checkbox.value);
+            if (ids.length === 0) return;
+            if (!confirm(`確定要刪除勾選的 ${ids.length} 筆資料嗎？`)) return;
+
+            try {
+                const response = await fetch('/api/CustomerApi/DeleteCustomers', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${this.getToken()}`
+                    },
+                    body: JSON.stringify({ ids })
+                });
+                const result = await response.json();
+                if (!response.ok || !result.success) {
+                    throw new Error(result.message || '批次刪除失敗');
+                }
+
+                alert(result.message);
+                this.loadTable();
+            } catch (error) {
+                console.error('批次刪除失敗:', error);
+                alert(error.message || '批次刪除失敗，請稍後再試');
+            }
+        },
+
+        updateSelectionState() {
+            const checkboxes = Array.from(document.querySelectorAll('.customer-select'));
+            const selectedCount = checkboxes.filter(checkbox => checkbox.checked).length;
+            const selectAll = document.getElementById('selectAllCustomers');
+            const deleteButton = document.getElementById('btnDeleteSelected');
+
+            if (selectAll) {
+                selectAll.checked = checkboxes.length > 0 && selectedCount === checkboxes.length;
+                selectAll.indeterminate = selectedCount > 0 && selectedCount < checkboxes.length;
+            }
+            if (deleteButton) {
+                deleteButton.disabled = selectedCount === 0;
+                deleteButton.innerHTML = `<i class="fas fa-trash me-1"></i>刪除勾選項目${selectedCount ? ` (${selectedCount})` : ''}`;
+            }
+        },
+
+        updateToolbarByRole() {
+            const btnCreate = document.getElementById('btnCreate');
+            const btnImport = document.getElementById('btnImport');
+            const btnDeleteSelected = document.getElementById('btnDeleteSelected');
+            const canCreate = ['Admin', 'User'].includes(this.userRole);
+
+            if (btnCreate) btnCreate.style.display = canCreate ? 'inline-block' : 'none';
+            if (btnImport) btnImport.style.display = canCreate ? 'inline-block' : 'none';
+            if (btnDeleteSelected) btnDeleteSelected.style.display = this.userRole === 'Admin' ? 'inline-block' : 'none';
+        },
+
+        updateRoleDescription() {
+            const descriptions = {
+                Admin: '管理店家資料，查看資訊並配置訪問層級。',
+                User: '查看並編輯權限範圍內的客戶記錄。',
+                Viewer: '查看有限限範圍內的客戶記錄（唯讀）。'
+            };
+            document.getElementById('customerPageDescription').textContent =
+                descriptions[this.userRole] || descriptions.Viewer;
+        },
+
+        escapeHtml(value) {
+            const element = document.createElement('div');
+            element.textContent = String(value ?? '');
+            return element.innerHTML;
+        },
+
+        escapeAttribute(value) {
+            return this.escapeHtml(value).replace(/`/g, '&#96;');
+        },
+
+        getToken() {
+            return sessionStorage.getItem('token') || '';
+        }
+    };
+
+    document.addEventListener('DOMContentLoaded', () => CustomerManager.init());
+</script>
+}

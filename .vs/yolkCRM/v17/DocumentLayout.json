@@ -1,0 +1,842 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\yolkCRM\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{E73F4382-9539-4573-A01B-C1572CDA2805}|yolkCRM\\yolkCRM.csproj|d:\\yolkcrm\\yolkcrm\\models\\poco\\customer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E73F4382-9539-4573-A01B-C1572CDA2805}|yolkCRM\\yolkCRM.csproj|solutionrelative:yolkcrm\\models\\poco\\customer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E73F4382-9539-4573-A01B-C1572CDA2805}|yolkCRM\\yolkCRM.csproj|d:\\yolkcrm\\yolkcrm\\controllers\\api\\customerapicontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E73F4382-9539-4573-A01B-C1572CDA2805}|yolkCRM\\yolkCRM.csproj|solutionrelative:yolkcrm\\controllers\\api\\customerapicontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E73F4382-9539-4573-A01B-C1572CDA2805}|yolkCRM\\yolkCRM.csproj|d:\\yolkcrm\\yolkcrm\\service\\accountservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E73F4382-9539-4573-A01B-C1572CDA2805}|yolkCRM\\yolkCRM.csproj|solutionrelative:yolkcrm\\service\\accountservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E73F4382-9539-4573-A01B-C1572CDA2805}|yolkCRM\\yolkCRM.csproj|d:\\yolkcrm\\yolkcrm\\controllers\\api\\accountapicontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E73F4382-9539-4573-A01B-C1572CDA2805}|yolkCRM\\yolkCRM.csproj|solutionrelative:yolkcrm\\controllers\\api\\accountapicontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E73F4382-9539-4573-A01B-C1572CDA2805}|yolkCRM\\yolkCRM.csproj|d:\\yolkcrm\\yolkcrm\\views\\shared\\_popuppartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{E73F4382-9539-4573-A01B-C1572CDA2805}|yolkCRM\\yolkCRM.csproj|solutionrelative:yolkcrm\\views\\shared\\_popuppartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E73F4382-9539-4573-A01B-C1572CDA2805}|yolkCRM\\yolkCRM.csproj|d:\\yolkcrm\\yolkcrm\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E73F4382-9539-4573-A01B-C1572CDA2805}|yolkCRM\\yolkCRM.csproj|solutionrelative:yolkcrm\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E73F4382-9539-4573-A01B-C1572CDA2805}|yolkCRM\\yolkCRM.csproj|d:\\yolkcrm\\yolkcrm\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{E73F4382-9539-4573-A01B-C1572CDA2805}|yolkCRM\\yolkCRM.csproj|solutionrelative:yolkcrm\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E73F4382-9539-4573-A01B-C1572CDA2805}|yolkCRM\\yolkCRM.csproj|d:\\yolkcrm\\yolkcrm\\views\\home\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{E73F4382-9539-4573-A01B-C1572CDA2805}|yolkCRM\\yolkCRM.csproj|solutionrelative:yolkcrm\\views\\home\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E73F4382-9539-4573-A01B-C1572CDA2805}|yolkCRM\\yolkCRM.csproj|d:\\yolkcrm\\yolkcrm\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{E73F4382-9539-4573-A01B-C1572CDA2805}|yolkCRM\\yolkCRM.csproj|solutionrelative:yolkcrm\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E73F4382-9539-4573-A01B-C1572CDA2805}|yolkCRM\\yolkCRM.csproj|d:\\yolkcrm\\yolkcrm\\views\\home\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{E73F4382-9539-4573-A01B-C1572CDA2805}|yolkCRM\\yolkCRM.csproj|solutionrelative:yolkcrm\\views\\home\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E73F4382-9539-4573-A01B-C1572CDA2805}|yolkCRM\\yolkCRM.csproj|d:\\yolkcrm\\yolkcrm\\views\\home\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{E73F4382-9539-4573-A01B-C1572CDA2805}|yolkCRM\\yolkCRM.csproj|solutionrelative:yolkcrm\\views\\home\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E73F4382-9539-4573-A01B-C1572CDA2805}|yolkCRM\\yolkCRM.csproj|d:\\yolkcrm\\yolkcrm\\filter\\jwtauthorizationfilter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E73F4382-9539-4573-A01B-C1572CDA2805}|yolkCRM\\yolkCRM.csproj|solutionrelative:yolkcrm\\filter\\jwtauthorizationfilter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E73F4382-9539-4573-A01B-C1572CDA2805}|yolkCRM\\yolkCRM.csproj|d:\\yolkcrm\\yolkcrm\\helper\\jwtauthenticationhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E73F4382-9539-4573-A01B-C1572CDA2805}|yolkCRM\\yolkCRM.csproj|solutionrelative:yolkcrm\\helper\\jwtauthenticationhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E73F4382-9539-4573-A01B-C1572CDA2805}|yolkCRM\\yolkCRM.csproj|d:\\yolkcrm\\yolkcrm\\models\\errorviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E73F4382-9539-4573-A01B-C1572CDA2805}|yolkCRM\\yolkCRM.csproj|solutionrelative:yolkcrm\\models\\errorviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E73F4382-9539-4573-A01B-C1572CDA2805}|yolkCRM\\yolkCRM.csproj|d:\\yolkcrm\\yolkcrm\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E73F4382-9539-4573-A01B-C1572CDA2805}|yolkCRM\\yolkCRM.csproj|solutionrelative:yolkcrm\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E73F4382-9539-4573-A01B-C1572CDA2805}|yolkCRM\\yolkCRM.csproj|d:\\yolkcrm\\yolkcrm\\iservice\\iaccountservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E73F4382-9539-4573-A01B-C1572CDA2805}|yolkCRM\\yolkCRM.csproj|solutionrelative:yolkcrm\\iservice\\iaccountservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E73F4382-9539-4573-A01B-C1572CDA2805}|yolkCRM\\yolkCRM.csproj|d:\\yolkcrm\\yolkcrm\\helper\\encrypt.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E73F4382-9539-4573-A01B-C1572CDA2805}|yolkCRM\\yolkCRM.csproj|solutionrelative:yolkcrm\\helper\\encrypt.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E73F4382-9539-4573-A01B-C1572CDA2805}|yolkCRM\\yolkCRM.csproj|d:\\yolkcrm\\yolkcrm\\appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{E73F4382-9539-4573-A01B-C1572CDA2805}|yolkCRM\\yolkCRM.csproj|solutionrelative:yolkcrm\\appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E73F4382-9539-4573-A01B-C1572CDA2805}|yolkCRM\\yolkCRM.csproj|d:\\yolkcrm\\yolkcrm\\models\\dto\\jwttokendto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E73F4382-9539-4573-A01B-C1572CDA2805}|yolkCRM\\yolkCRM.csproj|solutionrelative:yolkcrm\\models\\dto\\jwttokendto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E73F4382-9539-4573-A01B-C1572CDA2805}|yolkCRM\\yolkCRM.csproj|d:\\yolkcrm\\yolkcrm\\models\\dto\\logindto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E73F4382-9539-4573-A01B-C1572CDA2805}|yolkCRM\\yolkCRM.csproj|solutionrelative:yolkcrm\\models\\dto\\logindto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E73F4382-9539-4573-A01B-C1572CDA2805}|yolkCRM\\yolkCRM.csproj|d:\\yolkcrm\\yolkcrm\\models\\dto\\commondto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E73F4382-9539-4573-A01B-C1572CDA2805}|yolkCRM\\yolkCRM.csproj|solutionrelative:yolkcrm\\models\\dto\\commondto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E73F4382-9539-4573-A01B-C1572CDA2805}|yolkCRM\\yolkCRM.csproj|d:\\yolkcrm\\yolkcrm\\iservice\\icommonservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E73F4382-9539-4573-A01B-C1572CDA2805}|yolkCRM\\yolkCRM.csproj|solutionrelative:yolkcrm\\iservice\\icommonservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E73F4382-9539-4573-A01B-C1572CDA2805}|yolkCRM\\yolkCRM.csproj|d:\\yolkcrm\\yolkcrm\\service\\commonservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E73F4382-9539-4573-A01B-C1572CDA2805}|yolkCRM\\yolkCRM.csproj|solutionrelative:yolkcrm\\service\\commonservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E73F4382-9539-4573-A01B-C1572CDA2805}|yolkCRM\\yolkCRM.csproj|d:\\yolkcrm\\yolkcrm\\models\\dto\\addaccountdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E73F4382-9539-4573-A01B-C1572CDA2805}|yolkCRM\\yolkCRM.csproj|solutionrelative:yolkcrm\\models\\dto\\addaccountdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E73F4382-9539-4573-A01B-C1572CDA2805}|yolkCRM\\yolkCRM.csproj|d:\\yolkcrm\\yolkcrm\\models\\dto\\accountdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E73F4382-9539-4573-A01B-C1572CDA2805}|yolkCRM\\yolkCRM.csproj|solutionrelative:yolkcrm\\models\\dto\\accountdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E73F4382-9539-4573-A01B-C1572CDA2805}|yolkCRM\\yolkCRM.csproj|d:\\yolkcrm\\yolkcrm\\models\\poco\\account.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E73F4382-9539-4573-A01B-C1572CDA2805}|yolkCRM\\yolkCRM.csproj|solutionrelative:yolkcrm\\models\\poco\\account.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E73F4382-9539-4573-A01B-C1572CDA2805}|yolkCRM\\yolkCRM.csproj|d:\\yolkcrm\\yolkcrm\\service\\customerservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E73F4382-9539-4573-A01B-C1572CDA2805}|yolkCRM\\yolkCRM.csproj|solutionrelative:yolkcrm\\service\\customerservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E73F4382-9539-4573-A01B-C1572CDA2805}|yolkCRM\\yolkCRM.csproj|d:\\yolkcrm\\yolkcrm\\views\\home\\privacy.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{E73F4382-9539-4573-A01B-C1572CDA2805}|yolkCRM\\yolkCRM.csproj|solutionrelative:yolkcrm\\views\\home\\privacy.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E73F4382-9539-4573-A01B-C1572CDA2805}|yolkCRM\\yolkCRM.csproj|d:\\yolkcrm\\yolkcrm\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{E73F4382-9539-4573-A01B-C1572CDA2805}|yolkCRM\\yolkCRM.csproj|solutionrelative:yolkcrm\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E73F4382-9539-4573-A01B-C1572CDA2805}|yolkCRM\\yolkCRM.csproj|d:\\yolkcrm\\yolkcrm\\iservice\\icustomerservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E73F4382-9539-4573-A01B-C1572CDA2805}|yolkCRM\\yolkCRM.csproj|solutionrelative:yolkcrm\\iservice\\icustomerservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E73F4382-9539-4573-A01B-C1572CDA2805}|yolkCRM\\yolkCRM.csproj|d:\\yolkcrm\\yolkcrm\\models\\dynamicfieldviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E73F4382-9539-4573-A01B-C1572CDA2805}|yolkCRM\\yolkCRM.csproj|solutionrelative:yolkcrm\\models\\dynamicfieldviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E73F4382-9539-4573-A01B-C1572CDA2805}|yolkCRM\\yolkCRM.csproj|d:\\yolkcrm\\yolkcrm\\views\\shared\\_dynamictable.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{E73F4382-9539-4573-A01B-C1572CDA2805}|yolkCRM\\yolkCRM.csproj|solutionrelative:yolkcrm\\views\\shared\\_dynamictable.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E73F4382-9539-4573-A01B-C1572CDA2805}|yolkCRM\\yolkCRM.csproj|d:\\yolkcrm\\yolkcrm\\models\\dynamictableviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E73F4382-9539-4573-A01B-C1572CDA2805}|yolkCRM\\yolkCRM.csproj|solutionrelative:yolkcrm\\models\\dynamictableviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E73F4382-9539-4573-A01B-C1572CDA2805}|yolkCRM\\yolkCRM.csproj|d:\\yolkcrm\\yolkcrm\\models\\popupformviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E73F4382-9539-4573-A01B-C1572CDA2805}|yolkCRM\\yolkCRM.csproj|solutionrelative:yolkcrm\\models\\popupformviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E73F4382-9539-4573-A01B-C1572CDA2805}|yolkCRM\\yolkCRM.csproj|d:\\yolkcrm\\yolkcrm\\helper\\cryptohelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E73F4382-9539-4573-A01B-C1572CDA2805}|yolkCRM\\yolkCRM.csproj|solutionrelative:yolkcrm\\helper\\cryptohelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E73F4382-9539-4573-A01B-C1572CDA2805}|yolkCRM\\yolkCRM.csproj|d:\\yolkcrm\\yolkcrm\\service\\methods\\email.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E73F4382-9539-4573-A01B-C1572CDA2805}|yolkCRM\\yolkCRM.csproj|solutionrelative:yolkcrm\\service\\methods\\email.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E73F4382-9539-4573-A01B-C1572CDA2805}|yolkCRM\\yolkCRM.csproj|d:\\yolkcrm\\yolkcrm\\models\\poco\\paymenttype.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E73F4382-9539-4573-A01B-C1572CDA2805}|yolkCRM\\yolkCRM.csproj|solutionrelative:yolkcrm\\models\\poco\\paymenttype.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E73F4382-9539-4573-A01B-C1572CDA2805}|yolkCRM\\yolkCRM.csproj|d:\\yolkcrm\\yolkcrm\\models\\loginviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E73F4382-9539-4573-A01B-C1572CDA2805}|yolkCRM\\yolkCRM.csproj|solutionrelative:yolkcrm\\models\\loginviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E73F4382-9539-4573-A01B-C1572CDA2805}|yolkCRM\\yolkCRM.csproj|d:\\yolkcrm\\yolkcrm\\models\\customerviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E73F4382-9539-4573-A01B-C1572CDA2805}|yolkCRM\\yolkCRM.csproj|solutionrelative:yolkcrm\\models\\customerviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 289,
+          "SelectedChildIndex": 50,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:128:0:{13b12e3e-c1b4-4539-9371-4fe9a0d523fc}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:129:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:129:0:{13b12e3e-c1b4-4539-9371-4fe9a0d523fc}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:1:0:{cb4d394c-6408-4607-8c42-0910d3147a4e}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:3:0:{cb4d394c-6408-4607-8c42-0910d3147a4e}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:7:0:{cb4d394c-6408-4607-8c42-0910d3147a4e}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:9:0:{cb4d394c-6408-4607-8c42-0910d3147a4e}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:5:0:{cb4d394c-6408-4607-8c42-0910d3147a4e}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:6:0:{cb4d394c-6408-4607-8c42-0910d3147a4e}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:13:0:{cb4d394c-6408-4607-8c42-0910d3147a4e}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:15:0:{cb4d394c-6408-4607-8c42-0910d3147a4e}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:11:0:{cb4d394c-6408-4607-8c42-0910d3147a4e}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:23:0:{cb4d394c-6408-4607-8c42-0910d3147a4e}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:17:0:{cb4d394c-6408-4607-8c42-0910d3147a4e}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:19:0:{cb4d394c-6408-4607-8c42-0910d3147a4e}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:21:0:{cb4d394c-6408-4607-8c42-0910d3147a4e}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{47e8ae53-6b87-4489-b700-1453319ed417}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:20:0:{93a69444-e846-4571-9e03-a8433ad9ddf9}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:1:0:{47e8ae53-6b87-4489-b700-1453319ed417}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:26:0:{93a69444-e846-4571-9e03-a8433ad9ddf9}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:19:0:{93a69444-e846-4571-9e03-a8433ad9ddf9}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:24:0:{93a69444-e846-4571-9e03-a8433ad9ddf9}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:22:0:{93a69444-e846-4571-9e03-a8433ad9ddf9}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:18:0:{93a69444-e846-4571-9e03-a8433ad9ddf9}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:14:0:{93a69444-e846-4571-9e03-a8433ad9ddf9}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:16:0:{93a69444-e846-4571-9e03-a8433ad9ddf9}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:12:0:{93a69444-e846-4571-9e03-a8433ad9ddf9}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:8:0:{93a69444-e846-4571-9e03-a8433ad9ddf9}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:10:0:{93a69444-e846-4571-9e03-a8433ad9ddf9}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:6:0:{93a69444-e846-4571-9e03-a8433ad9ddf9}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{cb4d394c-6408-4607-8c42-0910d3147a4e}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:2:0:{47e8ae53-6b87-4489-b700-1453319ed417}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:3:0:{47e8ae53-6b87-4489-b700-1453319ed417}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:4:0:{47e8ae53-6b87-4489-b700-1453319ed417}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:5:0:{47e8ae53-6b87-4489-b700-1453319ed417}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:8:0:{47e8ae53-6b87-4489-b700-1453319ed417}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:6:0:{47e8ae53-6b87-4489-b700-1453319ed417}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:7:0:{47e8ae53-6b87-4489-b700-1453319ed417}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:9:0:{47e8ae53-6b87-4489-b700-1453319ed417}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:10:0:{47e8ae53-6b87-4489-b700-1453319ed417}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:11:0:{47e8ae53-6b87-4489-b700-1453319ed417}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:12:0:{47e8ae53-6b87-4489-b700-1453319ed417}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:14:0:{47e8ae53-6b87-4489-b700-1453319ed417}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:15:0:{47e8ae53-6b87-4489-b700-1453319ed417}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:16:0:{47e8ae53-6b87-4489-b700-1453319ed417}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:13:0:{47e8ae53-6b87-4489-b700-1453319ed417}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:128:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:130:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:131:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "HomeController.cs",
+              "DocumentMoniker": "D:\\yolkCRM\\yolkCRM\\Controllers\\HomeController.cs",
+              "RelativeDocumentMoniker": "yolkCRM\\Controllers\\HomeController.cs",
+              "ToolTip": "D:\\yolkCRM\\yolkCRM\\Controllers\\HomeController.cs",
+              "RelativeToolTip": "yolkCRM\\Controllers\\HomeController.cs",
+              "ViewState": "AgIAABgAAAAAAAAAAAAIwBMAAAAuAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-12T04:22:00.886Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Customer.cs",
+              "DocumentMoniker": "D:\\yolkCRM\\yolkCRM\\Models\\POCO\\Customer.cs",
+              "RelativeDocumentMoniker": "yolkCRM\\Models\\POCO\\Customer.cs",
+              "ToolTip": "D:\\yolkCRM\\yolkCRM\\Models\\POCO\\Customer.cs",
+              "RelativeToolTip": "yolkCRM\\Models\\POCO\\Customer.cs",
+              "ViewState": "AgIAAAsAAAAAAAAAAAA7wBwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-04T18:26:55.642Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "_PopupPartial.cshtml",
+              "DocumentMoniker": "D:\\yolkCRM\\yolkCRM\\Views\\Shared\\_PopupPartial.cshtml",
+              "RelativeDocumentMoniker": "yolkCRM\\Views\\Shared\\_PopupPartial.cshtml",
+              "ToolTip": "D:\\yolkCRM\\yolkCRM\\Views\\Shared\\_PopupPartial.cshtml",
+              "RelativeToolTip": "yolkCRM\\Views\\Shared\\_PopupPartial.cshtml",
+              "ViewState": "AgIAAAQAAAAAAAAAAAAlwBIAAAAcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-08T11:41:10.989Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "AccountApiController.cs",
+              "DocumentMoniker": "D:\\yolkCRM\\yolkCRM\\Controllers\\Api\\AccountApiController.cs",
+              "RelativeDocumentMoniker": "yolkCRM\\Controllers\\Api\\AccountApiController.cs",
+              "ToolTip": "D:\\yolkCRM\\yolkCRM\\Controllers\\Api\\AccountApiController.cs",
+              "RelativeToolTip": "yolkCRM\\Controllers\\Api\\AccountApiController.cs",
+              "ViewState": "AgIAAEEAAAAAAAAAAAAswFMAAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-08T11:48:09.661Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "CustomerApiController.cs",
+              "DocumentMoniker": "D:\\yolkCRM\\yolkCRM\\Controllers\\Api\\CustomerApiController.cs",
+              "RelativeDocumentMoniker": "yolkCRM\\Controllers\\Api\\CustomerApiController.cs",
+              "ToolTip": "D:\\yolkCRM\\yolkCRM\\Controllers\\Api\\CustomerApiController.cs",
+              "RelativeToolTip": "yolkCRM\\Controllers\\Api\\CustomerApiController.cs",
+              "ViewState": "AgIAAL8AAAAAAAAAAAAiwB4AAAAqAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-20T04:04:41.503Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Login.cshtml",
+              "DocumentMoniker": "D:\\yolkCRM\\yolkCRM\\Views\\Home\\Login.cshtml",
+              "RelativeDocumentMoniker": "yolkCRM\\Views\\Home\\Login.cshtml",
+              "ToolTip": "D:\\yolkCRM\\yolkCRM\\Views\\Home\\Login.cshtml",
+              "RelativeToolTip": "yolkCRM\\Views\\Home\\Login.cshtml",
+              "ViewState": "AgIAAMcAAAAAAAAAAAAAANcAAAAbAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-08T11:36:57.053Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\yolkCRM\\yolkCRM\\Views\\Home\\Index.cshtml",
+              "RelativeDocumentMoniker": "yolkCRM\\Views\\Home\\Index.cshtml",
+              "ToolTip": "D:\\yolkCRM\\yolkCRM\\Views\\Home\\Index.cshtml",
+              "RelativeToolTip": "yolkCRM\\Views\\Home\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAAaAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-08T11:40:37.257Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "D:\\yolkCRM\\yolkCRM\\appsettings.json",
+              "RelativeDocumentMoniker": "yolkCRM\\appsettings.json",
+              "ToolTip": "D:\\yolkCRM\\yolkCRM\\appsettings.json",
+              "RelativeToolTip": "yolkCRM\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAACTAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-01-12T18:47:37.945Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "AccountService.cs",
+              "DocumentMoniker": "D:\\yolkCRM\\yolkCRM\\Service\\AccountService.cs",
+              "RelativeDocumentMoniker": "yolkCRM\\Service\\AccountService.cs",
+              "ToolTip": "D:\\yolkCRM\\yolkCRM\\Service\\AccountService.cs",
+              "RelativeToolTip": "yolkCRM\\Service\\AccountService.cs",
+              "ViewState": "AgIAAJMAAAAAAAAAAADwv5wAAAAQAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-04T18:10:19.422Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "D:\\yolkCRM\\yolkCRM\\Views\\Home\\Create.cshtml",
+              "RelativeDocumentMoniker": "yolkCRM\\Views\\Home\\Create.cshtml",
+              "ToolTip": "D:\\yolkCRM\\yolkCRM\\Views\\Home\\Create.cshtml",
+              "RelativeToolTip": "yolkCRM\\Views\\Home\\Create.cshtml",
+              "ViewState": "AgIAABIAAAAAAAAAAAAAAGMAAAAlAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-07T11:26:36.72Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "D:\\yolkCRM\\yolkCRM\\Views\\Home\\Edit.cshtml",
+              "RelativeDocumentMoniker": "yolkCRM\\Views\\Home\\Edit.cshtml",
+              "ToolTip": "D:\\yolkCRM\\yolkCRM\\Views\\Home\\Edit.cshtml",
+              "RelativeToolTip": "yolkCRM\\Views\\Home\\Edit.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-13T20:18:10.898Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "JwtAuthorizationFilter.cs",
+              "DocumentMoniker": "D:\\yolkCRM\\yolkCRM\\Filter\\JwtAuthorizationFilter.cs",
+              "RelativeDocumentMoniker": "yolkCRM\\Filter\\JwtAuthorizationFilter.cs",
+              "ToolTip": "D:\\yolkCRM\\yolkCRM\\Filter\\JwtAuthorizationFilter.cs",
+              "RelativeToolTip": "yolkCRM\\Filter\\JwtAuthorizationFilter.cs",
+              "ViewState": "AgIAACEAAAAAAAAAAAAIwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-13T19:58:34.348Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "JwtAuthenticationHandler.cs",
+              "DocumentMoniker": "D:\\yolkCRM\\yolkCRM\\Helper\\JwtAuthenticationHandler.cs",
+              "RelativeDocumentMoniker": "yolkCRM\\Helper\\JwtAuthenticationHandler.cs",
+              "ToolTip": "D:\\yolkCRM\\yolkCRM\\Helper\\JwtAuthenticationHandler.cs",
+              "RelativeToolTip": "yolkCRM\\Helper\\JwtAuthenticationHandler.cs",
+              "ViewState": "AgIAABAAAAAAAAAAAAAAwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-13T19:58:23.161Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "ErrorViewModel.cs",
+              "DocumentMoniker": "D:\\yolkCRM\\yolkCRM\\Models\\ErrorViewModel.cs",
+              "RelativeDocumentMoniker": "yolkCRM\\Models\\ErrorViewModel.cs",
+              "ToolTip": "D:\\yolkCRM\\yolkCRM\\Models\\ErrorViewModel.cs",
+              "RelativeToolTip": "yolkCRM\\Models\\ErrorViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-13T19:58:11.247Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "Program.cs",
+              "DocumentMoniker": "D:\\yolkCRM\\yolkCRM\\Program.cs",
+              "RelativeDocumentMoniker": "yolkCRM\\Program.cs",
+              "ToolTip": "D:\\yolkCRM\\yolkCRM\\Program.cs",
+              "RelativeToolTip": "yolkCRM\\Program.cs",
+              "ViewState": "AgIAAA4AAAAAAAAAAAAQwCAAAAAdAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-07T11:26:10.905Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "IAccountService.cs",
+              "DocumentMoniker": "D:\\yolkCRM\\yolkCRM\\IService\\IAccountService.cs",
+              "RelativeDocumentMoniker": "yolkCRM\\IService\\IAccountService.cs",
+              "ToolTip": "D:\\yolkCRM\\yolkCRM\\IService\\IAccountService.cs",
+              "RelativeToolTip": "yolkCRM\\IService\\IAccountService.cs",
+              "ViewState": "AgIAAAoAAAAAAAAAAAAuwA8AAAAUAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-20T10:52:57.421Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "Encrypt.cs",
+              "DocumentMoniker": "D:\\yolkCRM\\yolkCRM\\Helper\\Encrypt.cs",
+              "RelativeDocumentMoniker": "yolkCRM\\Helper\\Encrypt.cs",
+              "ToolTip": "D:\\yolkCRM\\yolkCRM\\Helper\\Encrypt.cs",
+              "RelativeToolTip": "yolkCRM\\Helper\\Encrypt.cs",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAAAAwAAAAdAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-08T11:48:19.626Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "AddAccountDTO.cs",
+              "DocumentMoniker": "D:\\yolkCRM\\yolkCRM\\Models\\DTO\\AddAccountDTO.cs",
+              "RelativeDocumentMoniker": "yolkCRM\\Models\\DTO\\AddAccountDTO.cs",
+              "ToolTip": "D:\\yolkCRM\\yolkCRM\\Models\\DTO\\AddAccountDTO.cs",
+              "RelativeToolTip": "yolkCRM\\Models\\DTO\\AddAccountDTO.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAwwAsAAAAoAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-05T06:28:43.293Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "appsettings.Development.json",
+              "DocumentMoniker": "D:\\yolkCRM\\yolkCRM\\appsettings.Development.json",
+              "RelativeDocumentMoniker": "yolkCRM\\appsettings.Development.json",
+              "ToolTip": "D:\\yolkCRM\\yolkCRM\\appsettings.Development.json",
+              "RelativeToolTip": "yolkCRM\\appsettings.Development.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-06-08T20:01:08.976Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "LoginDTO.cs",
+              "DocumentMoniker": "D:\\yolkCRM\\yolkCRM\\Models\\DTO\\LoginDTO.cs",
+              "RelativeDocumentMoniker": "yolkCRM\\Models\\DTO\\LoginDTO.cs",
+              "ToolTip": "D:\\yolkCRM\\yolkCRM\\Models\\DTO\\LoginDTO.cs",
+              "RelativeToolTip": "yolkCRM\\Models\\DTO\\LoginDTO.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-05T06:22:18.622Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "JwtTokenDTO.cs",
+              "DocumentMoniker": "D:\\yolkCRM\\yolkCRM\\Models\\DTO\\JwtTokenDTO.cs",
+              "RelativeDocumentMoniker": "yolkCRM\\Models\\DTO\\JwtTokenDTO.cs",
+              "ToolTip": "D:\\yolkCRM\\yolkCRM\\Models\\DTO\\JwtTokenDTO.cs",
+              "RelativeToolTip": "yolkCRM\\Models\\DTO\\JwtTokenDTO.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-05T11:10:12.91Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "CommonDTO.cs",
+              "DocumentMoniker": "D:\\yolkCRM\\yolkCRM\\Models\\DTO\\CommonDTO.cs",
+              "RelativeDocumentMoniker": "yolkCRM\\Models\\DTO\\CommonDTO.cs",
+              "ToolTip": "D:\\yolkCRM\\yolkCRM\\Models\\DTO\\CommonDTO.cs",
+              "RelativeToolTip": "yolkCRM\\Models\\DTO\\CommonDTO.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAeAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-20T10:46:54.943Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "CommonService.cs",
+              "DocumentMoniker": "D:\\yolkCRM\\yolkCRM\\Service\\CommonService.cs",
+              "RelativeDocumentMoniker": "yolkCRM\\Service\\CommonService.cs",
+              "ToolTip": "D:\\yolkCRM\\yolkCRM\\Service\\CommonService.cs",
+              "RelativeToolTip": "yolkCRM\\Service\\CommonService.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAAAcAAAA+AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-05T11:21:24.58Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "ICommonService.cs",
+              "DocumentMoniker": "D:\\yolkCRM\\yolkCRM\\IService\\ICommonService.cs",
+              "RelativeDocumentMoniker": "yolkCRM\\IService\\ICommonService.cs",
+              "ToolTip": "D:\\yolkCRM\\yolkCRM\\IService\\ICommonService.cs",
+              "RelativeToolTip": "yolkCRM\\IService\\ICommonService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-20T11:13:57.588Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "AccountDTO.cs",
+              "DocumentMoniker": "D:\\yolkCRM\\yolkCRM\\Models\\DTO\\AccountDTO.cs",
+              "RelativeDocumentMoniker": "yolkCRM\\Models\\DTO\\AccountDTO.cs",
+              "ToolTip": "D:\\yolkCRM\\yolkCRM\\Models\\DTO\\AccountDTO.cs",
+              "RelativeToolTip": "yolkCRM\\Models\\DTO\\AccountDTO.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-07T11:27:03.204Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "Account.cs",
+              "DocumentMoniker": "D:\\yolkCRM\\yolkCRM\\Models\\POCO\\Account.cs",
+              "RelativeDocumentMoniker": "yolkCRM\\Models\\POCO\\Account.cs",
+              "ToolTip": "D:\\yolkCRM\\yolkCRM\\Models\\POCO\\Account.cs",
+              "RelativeToolTip": "yolkCRM\\Models\\POCO\\Account.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-12T18:59:58.946Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "CustomerService.cs",
+              "DocumentMoniker": "D:\\yolkCRM\\yolkCRM\\Service\\CustomerService.cs",
+              "RelativeDocumentMoniker": "yolkCRM\\Service\\CustomerService.cs",
+              "ToolTip": "D:\\yolkCRM\\yolkCRM\\Service\\CustomerService.cs",
+              "RelativeToolTip": "yolkCRM\\Service\\CustomerService.cs",
+              "ViewState": "AgIAAHUAAAAAAAAAAAAEwGgAAAAqAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-12T07:02:30.185Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "Privacy.cshtml",
+              "DocumentMoniker": "D:\\yolkCRM\\yolkCRM\\Views\\Home\\Privacy.cshtml",
+              "RelativeDocumentMoniker": "yolkCRM\\Views\\Home\\Privacy.cshtml",
+              "ToolTip": "D:\\yolkCRM\\yolkCRM\\Views\\Home\\Privacy.cshtml",
+              "RelativeToolTip": "yolkCRM\\Views\\Home\\Privacy.cshtml",
+              "ViewState": "AgIAAFEAAAAAAAAAAAAAAFkAAAATAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-26T08:37:04.181Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "D:\\yolkCRM\\yolkCRM\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "yolkCRM\\Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "D:\\yolkCRM\\yolkCRM\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "yolkCRM\\Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAAIEAAAAAAAAAAAAAALYAAAAZAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-08T11:38:43.806Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 30,
+              "Title": "DynamicFieldViewModel.cs",
+              "DocumentMoniker": "D:\\yolkCRM\\yolkCRM\\Models\\DynamicFieldViewModel.cs",
+              "RelativeDocumentMoniker": "yolkCRM\\Models\\DynamicFieldViewModel.cs",
+              "ToolTip": "D:\\yolkCRM\\yolkCRM\\Models\\DynamicFieldViewModel.cs",
+              "RelativeToolTip": "yolkCRM\\Models\\DynamicFieldViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-16T09:00:19.956Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 29,
+              "Title": "ICustomerService.cs",
+              "DocumentMoniker": "D:\\yolkCRM\\yolkCRM\\IService\\ICustomerService.cs",
+              "RelativeDocumentMoniker": "yolkCRM\\IService\\ICustomerService.cs",
+              "ToolTip": "D:\\yolkCRM\\yolkCRM\\IService\\ICustomerService.cs",
+              "RelativeToolTip": "yolkCRM\\IService\\ICustomerService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAwwAYAAAAaAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-20T11:07:19.543Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 31,
+              "Title": "_DynamicTable.cshtml",
+              "DocumentMoniker": "D:\\yolkCRM\\yolkCRM\\Views\\Shared\\_DynamicTable.cshtml",
+              "RelativeDocumentMoniker": "yolkCRM\\Views\\Shared\\_DynamicTable.cshtml",
+              "ToolTip": "D:\\yolkCRM\\yolkCRM\\Views\\Shared\\_DynamicTable.cshtml",
+              "RelativeToolTip": "yolkCRM\\Views\\Shared\\_DynamicTable.cshtml",
+              "ViewState": "AgIAAEgAAAAAAAAAAAAawBYAAAAsAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-12T06:43:07.699Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 32,
+              "Title": "DynamicTableViewModel.cs",
+              "DocumentMoniker": "D:\\yolkCRM\\yolkCRM\\Models\\DynamicTableViewModel.cs",
+              "RelativeDocumentMoniker": "yolkCRM\\Models\\DynamicTableViewModel.cs",
+              "ToolTip": "D:\\yolkCRM\\yolkCRM\\Models\\DynamicTableViewModel.cs",
+              "RelativeToolTip": "yolkCRM\\Models\\DynamicTableViewModel.cs",
+              "ViewState": "AgIAAAoAAAAAAAAAAIA/wBQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-12T06:44:29.93Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 33,
+              "Title": "PopupFormViewModel.cs",
+              "DocumentMoniker": "D:\\yolkCRM\\yolkCRM\\Models\\PopupFormViewModel.cs",
+              "RelativeDocumentMoniker": "yolkCRM\\Models\\PopupFormViewModel.cs",
+              "ToolTip": "D:\\yolkCRM\\yolkCRM\\Models\\PopupFormViewModel.cs",
+              "RelativeToolTip": "yolkCRM\\Models\\PopupFormViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAApAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-16T08:57:18.82Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 34,
+              "Title": "CryptoHelper.cs",
+              "DocumentMoniker": "D:\\yolkCRM\\yolkCRM\\Helper\\CryptoHelper.cs",
+              "RelativeDocumentMoniker": "yolkCRM\\Helper\\CryptoHelper.cs",
+              "ToolTip": "D:\\yolkCRM\\yolkCRM\\Helper\\CryptoHelper.cs",
+              "RelativeToolTip": "yolkCRM\\Helper\\CryptoHelper.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAA3AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-13T11:17:49.3Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 35,
+              "Title": "Email.cs",
+              "DocumentMoniker": "D:\\yolkCRM\\yolkCRM\\Service\\Methods\\Email.cs",
+              "RelativeDocumentMoniker": "yolkCRM\\Service\\Methods\\Email.cs",
+              "ToolTip": "D:\\yolkCRM\\yolkCRM\\Service\\Methods\\Email.cs",
+              "RelativeToolTip": "yolkCRM\\Service\\Methods\\Email.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-07T11:26:50.63Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 36,
+              "Title": "PaymentType.cs",
+              "DocumentMoniker": "D:\\yolkCRM\\yolkCRM\\Models\\POCO\\PaymentType.cs",
+              "RelativeDocumentMoniker": "yolkCRM\\Models\\POCO\\PaymentType.cs",
+              "ToolTip": "D:\\yolkCRM\\yolkCRM\\Models\\POCO\\PaymentType.cs",
+              "RelativeToolTip": "yolkCRM\\Models\\POCO\\PaymentType.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-12T18:46:19.556Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 37,
+              "Title": "LoginViewModel.cs",
+              "DocumentMoniker": "D:\\yolkCRM\\yolkCRM\\Models\\LoginViewModel.cs",
+              "RelativeDocumentMoniker": "yolkCRM\\Models\\LoginViewModel.cs",
+              "ToolTip": "D:\\yolkCRM\\yolkCRM\\Models\\LoginViewModel.cs",
+              "RelativeToolTip": "yolkCRM\\Models\\LoginViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAnAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-12T04:07:34.724Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 38,
+              "Title": "CustomerViewModel.cs",
+              "DocumentMoniker": "D:\\yolkCRM\\yolkCRM\\Models\\CustomerViewModel.cs",
+              "RelativeDocumentMoniker": "yolkCRM\\Models\\CustomerViewModel.cs",
+              "ToolTip": "D:\\yolkCRM\\yolkCRM\\Models\\CustomerViewModel.cs",
+              "RelativeToolTip": "yolkCRM\\Models\\CustomerViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABUAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-08T11:42:49.94Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+使用來自 D:\yolkCRM\yolkCRM\Properties\launchSettings.json 的啟動設定...
+info: Microsoft.Hosting.Lifetime[14]
+      Now listening on: http://localhost:5297
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Development
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: D:\yolkCRM\yolkCRM
+warn: Microsoft.AspNetCore.HttpsPolicy.HttpsRedirectionMiddleware[3]
+      Failed to determine the https port for redirect.
+info: yolkCRM.Helper.JwtAuthenticationHandler[12]
+      AuthenticationScheme: Bearer was challenged.

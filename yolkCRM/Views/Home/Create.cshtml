@@ -1,0 +1,115 @@
+﻿@{
+    Layout = null;
+    ViewBag.Title = "Create";
+}
+<link rel="stylesheet" href="~/lib/bootstrap/css/bootstrap.css" />
+<link href="~/css/form.css" rel="stylesheet" />
+<script src="https://code.jquery.com/jquery-2.2.4.min.js" integrity="sha256-BbhdlvQf/xTY9gja0Dq3HiwQF8LaCRTXxZKRutelT44=" crossorigin="anonymous"></script>
+<div class="row">
+    <fieldset class="col-md-12">
+        <form method="post">
+            <div class="row">
+                <div class="col-md-12">
+                    <h1>新增帳號</h1>
+                </div>
+                <div class="col-md-6">
+                    <label for="name">名稱:</label>
+                    <input type="text" id="name" name="user_name">
+                </div>
+                <div class="col-md-6">
+                    <label for="name">單位:</label>
+                    <input type="text" id="unit" name="user_unit">
+                </div>
+                <div class="col-md-6">
+                    <label for="email">Email:</label>
+                    <input type="email" id="mail" name="user_email">
+                </div>
+
+                <div class="col-md-6">
+                    <label for="pwd">密碼:</label>
+                    <input type="password" id="pwd" name="user_pwd">
+                </div>
+                <div class="col-md-6">
+                    <label for="pwd2">確認密碼:</label>
+                    <input type="password" id="pwd2" name="user_pwd2">
+                </div>
+                <div class="col-md-6">
+                    <label for="role">角色:</label>
+                    <select id="role" name="user_role">
+                        <option value="admin">Admin</option>
+                        <option value="user">User</option>
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    <label for="enable">啟用:</label>
+                    <label class="switch">
+                        <input type="checkbox" onchange="EnableSwitch(this)" id="isenable" value="false">
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+                <button id="button_Form" onclick="Add(event)">Sign Up</button>
+            </div>
+        </form>
+    </fieldset>
+</div>
+<script>
+    function EnableSwitch(elem) {
+        if (elem.checked) {
+            document.getElementById('isenable').value = true;
+        } else {
+            document.getElementById('isenable').value = false;
+        }
+    }
+    function Add(event) {
+        var name = document.getElementById('name').value;
+        var unit = document.getElementById('unit').value;
+        var email = document.getElementById('mail').value;
+        var pwd = document.getElementById('pwd').value;
+        var pwd2 = document.getElementById('pwd2').value;
+        var role = document.getElementById('role').value;
+        var isEnable = document.getElementById('isenable').value;
+        console.log(isEnable);
+        //檢查變數pwd是否包含英文和數字及特殊符號且長度不得少於8碼
+        var reg = /^(?=.*[a-zA-Z])(?=.*\d)(?=.*[~!@@$#%^&*()_+|<>?:{}]).{8,}$/;
+        if (!reg.test(pwd)) {
+            event.preventDefault();
+            return alert("密碼格式錯誤!")
+        }
+        else if (pwd != pwd2) {
+            event.preventDefault();
+            return alert("兩次密碼不相符!")
+        } else {
+            var Account = {
+                Name: name,
+                Email: email,
+                Pwd: pwd,
+                Unit: unit,
+                Role: role,
+                Isenable: isEnable === "true" ? true : false
+            }
+            $.ajax({
+                method: "POST",
+                url: href + "/api/AccountApi/AddAccount",
+                contentType: "application/json; charset=utf-8",
+                data: JSON.stringify(Account),
+                beforeSend: function (xhr) {
+                    $("#loader").css("display", "block");
+                    xhr.setRequestHeader("Authorization", "Bearer " + sessionStorage.token);
+                },
+                async: false,
+            }).done(function (data) {
+                alert(data);
+            }).fail(function (jqXHR, textStatus, errorThrown) {
+                alert("儲存失敗");
+                console.log("1：" + jqXHR);
+                console.log("2：" + textStatus);
+                console.log("3：" + errorThrown);
+            }).always(function () {
+                $("#loader").css("display", "none");
+            });;
+
+
+
+        }
+    }
+</script>

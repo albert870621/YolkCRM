@@ -1,0 +1,181 @@
+﻿@model yolkCRM.Models.LoginViewModel
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>登入 - 客戶管理系統</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+    <style>
+        body {
+            background-color: #fdfbf1; /* 圖片中的淺米色背景 */
+            font-family: "Microsoft JhengHei", sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .login-card {
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            width: 100%;
+            max-width: 350px;
+            text-align: center;
+        }
+
+        .logo-icon {
+            background-color: #fef4c5;
+            color: #d4a017;
+            width: 50px;
+            height: 50px;
+            line-height: 50px;
+            border-radius: 12px;
+            margin: 0 auto 20px;
+            font-size: 24px;
+        }
+
+        h2 {
+            margin-bottom: 5px;
+            color: #333;
+        }
+
+        p.subtitle {
+            color: #888;
+            font-size: 12px;
+            margin-bottom: 30px;
+            letter-spacing: 1px;
+        }
+
+        .input-group {
+            text-align: left;
+            margin-bottom: 20px;
+        }
+
+            .input-group label {
+                display: block;
+                font-size: 14px;
+                color: #666;
+                margin-bottom: 8px;
+            }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+            .input-wrapper i {
+                position: absolute;
+                left: 12px;
+                top: 50%;
+                transform: translateY(-50%);
+                color: #ccc;
+            }
+
+            .input-wrapper input {
+                width: 100%;
+                padding: 12px 12px 12px 35px;
+                border: 1px solid #eee;
+                border-radius: 8px;
+                box-sizing: border-box;
+                background-color: #fafafa;
+            }
+
+        .btn-login {
+            width: 100%;
+            padding: 12px;
+            background-color: #fceea7; /* 圖片中的淺黃色按鈕 */
+            border: none;
+            border-radius: 8px;
+            color: #444;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 10px;
+        }
+
+        .footer-text {
+            margin-top: 30px;
+            font-size: 12px;
+            color: #bbb;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-card">
+        <div class="logo-icon">
+            <i class="fas fa-shield-halved"></i>
+        </div>
+        <h2>客戶管理系統</h2>
+        <p class="subtitle">CUSTOMER MANAGEMENT SYSTEM</p>
+
+        <form asp-action="Login" method="post" onsubmit="return Login()">
+            <div class="input-group">
+                <label>用戶名稱</label>
+                <div class="input-wrapper">
+                    <i class="fas fa-user"></i>
+                    <input asp-for="Username" required placeholder="請輸入帳號" />
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>密碼</label>
+                <div class="input-wrapper">
+                    <i class="fas fa-lock"></i>
+                    <input asp-for="Password" required placeholder="請輸入密碼" />
+                </div>
+            </div>
+
+            <button type="submit" class="btn-login">登入</button>
+        </form>
+
+        <div class="footer-text">
+            © 2024 客戶管理系統. 版權所有.
+        </div>
+    </div>
+
+</body>
+</html>
+<script src="~/js/api.js"></script>
+<script>
+    function Login() {
+        event.preventDefault();
+
+        var loginData = {
+            UserName: $("#Username").val(),
+            Password: $("#Password").val()
+        };
+
+        let href2 = window.location.host === "localhost:44300" ? "" : window.location.origin + "/yolkCRM";
+        $.ajax({
+            method: "POST",
+            url: href2 + "/api/AccountApi/Login",
+            data: JSON.stringify(loginData),
+          beforeSend: function () { $("#loader").css("display", "block"); },
+    async: false,
+            contentType: "application/json; charset=utf-8",
+            processData: false
+        }).done(function (data) {
+        if(data){
+   sessionStorage.setItem("token", data.token);
+      window.location.replace("./Index");
+         }else{
+        alert("帳號或密碼錯誤!")
+         }
+ }).fail(function (error) {
+            alert(error.responseJSON.status);
+  }).always(function () {
+            $("#loader").css("display", "none");
+        });
+
+        return false;
+    }
+</script>
